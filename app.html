@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <title>Neurodesk</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header>
+    <strong class="brand">Neurodesk</strong>
+    <select id="provider" title="AI 後端"></select>
+    <select id="model" title="模型"></select>
+    <button id="think" hidden></button>
+    <button id="params" title="這個模型的參數與系統提示詞">🎛</button>
+    <button id="refresh" title="重新載入模型">↻</button>
+    <button id="clear" title="清除對話">🗑</button>
+    <button id="settings" title="設定">⚙</button>
+  </header>
+
+  <div id="keepalive" hidden>
+    <span id="kaLabel"></span>
+    <span id="kaTime"></span>
+    <div class="ka-bar"><div id="kaFill"></div></div>
+  </div>
+
+  <div id="status" hidden></div>
+  <main id="messages"></main>
+
+  <footer>
+    <div id="source" hidden></div>
+    <textarea id="input" rows="3" placeholder="輸入問題…（Enter 送出，Shift+Enter 換行）"></textarea>
+    <div class="row">
+      <span id="hint"></span>
+      <button id="send" class="primary">送出</button>
+      <button id="stop" hidden>停止</button>
+    </div>
+  </footer>
+
+  <dialog id="profileDlg">
+    <form method="dialog" id="profileForm">
+      <h3>模型參數與系統提示詞</h3>
+      <div id="pfTarget" class="pf-target"></div>
+      <label class="pf-label">系統提示詞（只用於這個模型；留空則用設定頁的全域提示詞）</label>
+      <textarea id="pfSystem" rows="5"></textarea>
+      <label class="pf-check"><input type="checkbox" id="pfHint" checked /> 附加「顯示環境」提示（告訴模型可用表格、程式碼區塊等格式）</label>
+      <div class="pf-grid" id="pfGrid"></div>
+      <div class="pf-note">參數留空＝不送出，使用後端／模型本身的預設值。num_ctx 只有 Ollama 用；LM Studio、Jan 會忽略不認得的欄位；Chrome Nano 只套用系統提示詞。</div>
+      <details class="pf-import">
+        <summary>從 Modelfile 匯入（貼上 PARAMETER／SYSTEM）</summary>
+        <textarea id="pfImport" rows="6" placeholder="FROM ...&#10;PARAMETER num_ctx 8192&#10;PARAMETER temperature 0.8"></textarea>
+        <button type="button" id="pfImportBtn">解析並填入</button>
+      </details>
+      <div class="pf-actions">
+        <button type="button" id="pfReset">清除此模型設定</button>
+        <span class="pf-spacer"></span>
+        <button type="button" id="pfCancel">取消</button>
+        <button type="submit" id="pfSave" class="primary">儲存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
