@@ -1,0 +1,28 @@
+name: Release
+
+# Pushing a tag such as v1.2.3 (matching "version" in manifest.json) checks, packages and publishes that release.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content manifest.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $version" }
+          $zip = ./tools/package.ps1
+          $previous = (gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[0].tagName') -replace '^v', ''
+          ./tools/release-notes.ps1 -Version $version -Previous "$previous" -Assets $zip -OutFile dist/notes.md
+          gh release create $env:GITHUB_REF_NAME $zip --verify-tag --latest --title "Neurodesk $version" --notes-file dist/notes.md
