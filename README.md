@@ -23,8 +23,11 @@
 
 ## License 授權
 
-Licensed under the [Apache License 2.0](LICENSE). Copyright 2026 Toya Kyo (Go-OnSoft)  
-本專案以 [Apache License 2.0](LICENSE) 授權。Copyright 2026 Toya Kyo (Go-OnSoft)
+Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0). Copyright 2026 Toya Kyo (Go-OnSoft)  
+本專案以 [GNU General Public License v3.0](LICENSE)（GPL-3.0）授權。Copyright 2026 Toya Kyo (Go-OnSoft)
+
+Versions up to and including 0.13.1 were released under the Apache License 2.0.  
+0.13.1（含）以前的版本以 Apache License 2.0 發布。
 
 ## 更新紀錄
 見 [CHANGELOG.md](CHANGELOG.md)。每次程式變更都會更新版本號，頁面左下角會顯示目前版本。
